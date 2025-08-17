@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PHEONIX ULTRA | AI-Powered Prediction System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<style>
+:root {
+  /* Light Theme */
+  --primary: #4361ee;
+  --primary-dark: #3a0ca3;
+  --primary-light: #4895ef;
+  --accent: #f72585;
+  --secondary: #4cc9f0;
+  --success: #4ade80;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --jackpot: #8b5cf6;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --bg-primary: #f9fafb;
+  --bg-secondary: #e5e7eb;
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.05);
+  --border-radius: 16px;
+  --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  /* Dark Theme */
+  --primary: #8b5cf6;
+  --primary-dark: #6d28d9;
+  --primary-light: #a78bfa;
+  --accent: #ec4899;
+  --secondary: #22d3ee;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --jackpot: #a855f7;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --bg-primary: #111827;
+  --bg-secondary: #1f2937;
+  --card-bg: #1f2937;
+  --card-border: rgba(255, 255, 255, 0.05);
+  --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: var(--transition);
+  line-height: 1.6;
+}
+
+#particles-js { 
+  position: fixed; 
+  width: 100%; 
+  height: 100%; 
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.container { 
+  max-width: 1400px; 
+  width: 100%; 
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header Styles */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-text {
+  font-family: 'El Messiri', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+}
+
+.theme-toggle {
+  background: var(--card-bg);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: var(--box-shadow);
+  color: var(--text-primary);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Main Content */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+/* Card Styles */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 25px;
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+  border: 1px solid var(--card-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-value {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--text-primary);
+}
+
+.card-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Prediction Card Special */
+.prediction-card {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  grid-column: span 1;
+}
+
+.prediction-card .card-title {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.prediction-card .card-value {
+  color: white;
+  font-size: 42px;
+}
+
+.prediction-card .card-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.prediction-period {
+  font-size: 18px;
+  margin-bottom: 5px;
+  opacity: 0.8;
+}
+
+.prediction-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.prediction-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Stats Cards */
+.stats-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-card .card-value {
+  font-size: 36px;
+}
+
+/* Analytics Cards */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.trend-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.trend-up {
+  color: var(--success);
+}
+
+.trend-down {
+  color: var(--danger);
+}
+
+.trend-neutral {
+  color: var(--warning);
+}
+
+/* History Styles */
+.history-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  background: var(--card-bg);
+  padding: 18px 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+  border: 1px solid var(--card-border);
+}
+
+.history-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.history-details {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.history-period {
+  font-weight: 600;
+  min-width: 70px;
+}
+
+.history-prediction {
+  min-width: 80px;
+  text-align: center;
+}
+
+.history-result {
+  min-width: 120px;
+  text-align: center;
+}
+
+.history-win {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-left: 4px solid var(--success);
+}
+
+.history-loss {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-left: 4px solid var(--danger);
+}
+
+.history-jackpot {
+  background-color: rgba(168, 85, 247, 0.1);
+  border-left: 4px solid var(--jackpot);
+  animation: glowPurple 2s infinite;
+}
+
+.history-skip {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-left: 4px solid var(--warning);
+}
+
+.status-icon {
+  font-size: 20px;
+  width: 30px;
+  text-align: center;
+}
+
+.trophy-animation {
+  color: var(--success);
+  animation: pulse 2s infinite;
+}
+
+.skull-animation {
+  color: var(--danger);
+  animation: pulse 2s infinite;
+}
+
+.jackpot-animation {
+  color: var(--jackpot);
+  animation: pulse 2s infinite;
+}
+
+.skip-animation {
+  color: var(--warning);
+  animation: pulse 2s infinite;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--card-bg);
+  display: flex;
+  justify-content: center;
+  padding: 15px 0;
+  box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  border-top: 1px solid var(--card-border);
+}
+
+.nav-tabs {
+  display: flex;
+  background: var(--card-bg);
+  border-radius: 50px;
+  padding: 8px;
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--card-border);
+}
+
+.nav-tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 50px;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.nav-tab i {
+  font-size: 16px;
+}
+
+/* Tab Content */
+.tab-content {
+  display: none;
+  padding-bottom: 100px;
+  animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Market Status Indicator */
+.market-status {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.market-status.stable {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.market-status.unstable {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  animation: pulse 2s infinite;
+}
+
+/* Chart Container */
+.chart-container {
+  height: 300px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glowPurple {
+  0% { box-shadow: 0 0 5px var(--jackpot); }
+  50% { box-shadow: 0 0 15px var(--jackpot); }
+  100% { box-shadow: 0 0 5px var(--jackpot); }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .header {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav-tab {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+  
+  .history-details {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .history-period, .history-prediction, .history-result {
+    min-width: auto;
+  }
+}
+
+/* Utility Classes */
+.text-success {
+  color: var(--success);
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+.badge-danger {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.badge-warning {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+}
+
+.badge-primary {
+  background-color: rgba(67, 97, 238, 0.1);
+  color: var(--primary);
+}
+
+/* Loading Animation */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+<div class="container">
+  <div class="header">
+    <div class="logo">
+      <i class="fas fa-robot logo-icon"></i>
+      <span class="logo-text">PHEONIX ULTRA</span>
+    </div>
+    <button class="theme-toggle" id="themeToggle">
+      <i class="fas fa-moon"></i>
+      <span>Dark Mode</span>
+    </button>
+  </div>
+
+  <div class="main-content">
+    <!-- Dashboard Tab -->
+    <div class="tab-content active" id="dashboardTab">
+      <div class="dashboard-grid">
+        <div class="card prediction-card">
+          <div class="card-title">Current Prediction</div>
+          <div class="prediction-period">Period: <span id="periodDisplay">-</span></div>
+          <div class="card-value" id="predictionDisplay">-</div>
+          <div class="card-label">Lucky Numbers: <span id="luckyNumberDisplay">-</span></div>
+          <div class="prediction-result">
+            <div class="prediction-badge" id="predictionStatus">Waiting for data...</div>
+          </div>
+        </div>
+        
+        <div class="card stats-card">
+          <div class="card-title">Win Rate</div>
+          <div class="card-value" id="accuracy">0%</div>
+          <div class="card-label">Accuracy</div>
+        </div>
+        
+        <div class="card stats-card">
+          <div class="card-title">Wins</div>
+          <div class="card-value text-success" id="wins">0</div>
+          <div class="card-label">Total Wins</div>
+        </div>
+        
+        <div class="card stats-card">
+          <div class="card-title">Losses</div>
+          <div class="card-value text-danger" id="losses">0</div>
+          <div class="card-label">Total Losses</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analytics Tab -->
+    <div class="tab-content" id="analyticsTab">
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-title">Market Trend Analysis</div>
+          <div class="card-value" id="marketTrend">-</div>
+          <div class="card-label" id="marketTrendLabel">Loading data...</div>
+          <div class="trend-indicator">
+            <i class="fas fa-chart-line" id="trendIcon"></i>
+            <span id="trendText">Analyzing...</span>
+          </div>
+          <div id="marketStatus" class="market-status"></div>
+        </div>
+        
+        <div class="card">
+          <div class="card-title">Market Temperature</div>
+          <div class="card-value" id="marketTemp">-</div>
+          <div class="card-label" id="marketTempLabel">Loading data...</div>
+          <div class="chart-container" id="tempChart"></div>
+        </div>
+        
+        <div class="card">
+          <div class="card-title">AI Recommendation</div>
+          <div class="card-value" id="aiRecommendation">-</div>
+          <div class="card-label">Based on current analysis</div>
+          <div id="recommendationDetails" class="mt-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div class="tab-content" id="historyTab">
+      <div class="card">
+        <div class="card-title">Prediction History</div>
+        <div class="history-container" id="historyContainer">
+          <!-- History items will be inserted here by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-tabs">
+    <div class="nav-tab active" data-tab="dashboard">
+      <i class="fas fa-home"></i>
+      <span>Dashboard</span>
+    </div>
+    <div class="nav-tab" data-tab="analytics">
+      <i class="fas fa-chart-line"></i>
+      <span>Analytics</span>
+    </div>
+    <div class="nav-tab" data-tab="history">
+      <i class="fas fa-history"></i>
+      <span>History</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// Initialize Particles.js with theme-aware colors
+function initParticles() {
+  const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+  particlesJS("particles-js", {
+    particles: {
+      number: { value: 80, density: { enable: true, value_area: 800 } },
+      color: { value: primaryColor },
+      shape: { type: "circle" },
+      opacity: { value: 0.5, random: true },
+      size: { value: 3, random: true },
+      line_linked: { 
+        enable: true, 
+        distance: 150, 
+        color: primaryColor,
+        opacity: 0.4, 
+        width: 1 
+      },
+      move: { enable: true, speed: 2, direction: "none", random: true, straight: false, out_mode: "out" }
+    },
+    interactivity: {
+      detect_on: "canvas",
+      events: {
+        onhover: { enable: true, mode: "repulse" },
+        onclick: { enable: true, mode: "push" }
+      }
+    },
+    retina_detect: true
+  });
+}
+
+// Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+let isDark = false;
+
+// Check for saved theme preference or prefer dark mode
+if (localStorage.getItem('theme') === 'dark' || 
+    (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  isDark = true;
+  document.body.setAttribute('data-theme', 'dark');
+  themeToggle.innerHTML = '<i class="fas fa-sun"></i><span>Light Mode</span>';
+}
+
+themeToggle.addEventListener('click', () => {
+  isDark = !isDark;
+  document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeToggle.innerHTML = isDark 
+    ? '<i class="fas fa-sun"></i><span>Light Mode</span>' 
+    : '<i class="fas fa-moon"></i><span>Dark Mode</span>';
+  
+  // Save preference to localStorage
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  
+  // Reinitialize particles with new colors
+  initParticles();
+});
+
+// Tab Navigation
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab + 'Tab').classList.add('active');
+  });
+});
+
+// Prediction Engine
+const API_URL = "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?ts";
+let lastCheckedPeriod = null;
+const historyData = [];
+let skipPrediction = false;
+let lossStreak = 0; // Track consecutive losses to improve AI
+let aiIntelligence = 1; // AI learning factor (increases after losses)
+
+// Enhanced prediction functions
+function getSize(num) {
+  return parseInt(num) <= 4 ? 'SMALL' : 'BIG';
+}
+
+function getLuckyNumbers(prediction) {
+  // Returns one number from each range (0-4 and 5-9)
+  const smallNumber = Math.floor(Math.random() * 5); // 0-4
+  const bigNumber = Math.floor(Math.random() * 5) + 5; // 5-9
+  
+  if (prediction === 'BIG') {
+    return `${bigNumber} (BIG) / ${smallNumber} (SMALL)`;
+  } else {
+    return `${smallNumber} (SMALL) / ${bigNumber} (BIG)`;
+  }
+}
+
+function getJackpotNumber(prediction) {
+  // Returns a "lucky" number from the predicted range
+  return prediction === 'BIG' 
+    ? Math.floor(Math.random() * 5) + 5 // 5-9
+    : Math.floor(Math.random() * 5); // 0-4
+}
+
+function updateHistory() {
+  const historyContainer = document.getElementById("historyContainer");
+  
+  if (historyData.length === 0) {
+    historyContainer.innerHTML = `
+      <div class="history-item">
+        <div class="history-details" style="width: 100%; text-align: center;">
+          No prediction history yet. Waiting for first prediction...
+        </div>
+      </div>
+    `;
+    return;
+  }
+  
+  historyContainer.innerHTML = historyData.map(item => {
+    let icon = "", rowClass = "", resultText = "";
+    
+    if (item.resultStatus === "LUCKY_WIN") {
+      icon = '<i class="fas fa-crown jackpot-animation status-icon"></i>';
+      rowClass = "history-jackpot";
+      resultText = `JACKPOT (${item.number})`;
+    } 
+    else if (item.resultStatus === "WIN") {
+      icon = '<i class="fas fa-trophy trophy-animation status-icon"></i>';
+      rowClass = "history-win";
+      resultText = `${item.actual} (${item.number})`;
+    } 
+    else if (item.resultStatus === "LOSS") {
+      icon = '<i class="fas fa-skull skull-animation status-icon"></i>';
+      rowClass = "history-loss";
+      resultText = `${item.actual} (${item.number})`;
+    } 
+    else if (item.resultStatus === "SKIP_DONE") {
+      icon = '<i class="fas fa-pause-circle skip-animation status-icon"></i>';
+      rowClass = "history-skip";
+      resultText = "SKIPPED";
+    } 
+    else {
+      icon = '<i class="fas fa-hourglass-half status-icon"></i>';
+      resultText = "Pending";
+    }
+    
+    return `
+      <div class="history-item ${rowClass}">
+        <div class="history-details">
+          <div class="history-period">P-${item.period.slice(-4)}</div>
+          <div class="history-prediction">
+            ${item.prediction === "SKIP" 
+              ? '<span class="badge badge-warning">SKIP</span>' 
+              : item.prediction}
+          </div>
+          <div class="history-result">${resultText}</div>
+        </div>
+        ${icon}
+      </div>
+    `;
+  }).join("");
+}
+
+function updateStats() {
+  const wins = historyData.filter(i => i.resultStatus === "WIN" || i.resultStatus === "LUCKY_WIN").length;
+  const losses = historyData.filter(i => i.resultStatus === "LOSS").length;
+  const total = wins + losses;
+  const accuracy = total > 0 ? ((wins / total) * 100).toFixed(2) : 0;
+  
+  document.getElementById("wins").textContent = wins;
+  document.getElementById("losses").textContent = losses;
+  document.getElementById("accuracy").textContent = `${accuracy}%`;
+  
+  // Update prediction status
+  const latestPrediction = historyData[0];
+  const statusElement = document.getElementById("predictionStatus");
+  
+  if (latestPrediction) {
+    if (latestPrediction.resultStatus === "PENDING") {
+      statusElement.textContent = "Waiting for result...";
+      statusElement.className = "prediction-badge badge-primary";
+    } else if (latestPrediction.resultStatus === "SKIP_DONE") {
+      statusElement.textContent = "Market Skipped";
+      statusElement.className = "prediction-badge badge-warning";
+    } else if (latestPrediction.resultStatus === "LUCKY_WIN") {
+      statusElement.textContent = "JACKPOT WIN!";
+      statusElement.className = "prediction-badge";
+      statusElement.style.background = "rgba(168, 85, 247, 0.3)";
+    } else if (latestPrediction.resultStatus === "WIN") {
+      statusElement.textContent = "WIN";
+      statusElement.className = "prediction-badge badge-success";
+    } else {
+      statusElement.textContent = "LOSS";
+      statusElement.className = "prediction-badge badge-danger";
+    }
+  }
+}
+
+function updateAnalytics() {
+  if (historyData.length === 0) return;
+  
+  const last10 = historyData.slice(0, 10).filter(i => i.actual !== "-");
+  if (last10.length === 0) return;
+  
+  let bigCount = 0, smallCount = 0;
+  const numberCounts = {};
+  
+  last10.forEach(item => {
+    const num = parseInt(item.number);
+    if (num <= 4) smallCount++;
+    else bigCount++;
+    numberCounts[num] = (numberCounts[num] || 0) + 1;
+  });
+  
+  // Market Trend Analysis
+  let marketTrend, marketTrendLabel, trendIcon, trendText, trendClass;
+  if (bigCount >= 7) {
+    marketTrend = "UPTREND";
+    marketTrendLabel = "Strong Upward Trend (BIG dominant)";
+    trendIcon = "fas fa-arrow-up";
+    trendText = "Strong Upward";
+    trendClass = "trend-up";
+  } 
+  else if (smallCount >= 7) {
+    marketTrend = "DOWNTREND";
+    marketTrendLabel = "Strong Downward Trend (SMALL dominant)";
+    trendIcon = "fas fa-arrow-down";
+    trendText = "Strong Downward";
+    trendClass = "trend-down";
+  } 
+  else if (Math.abs(bigCount - smallCount) <= 2) {
+    marketTrend = "SIDEWAYS";
+    marketTrendLabel = "Sideways Movement (Balanced)";
+    trendIcon = "fas fa-arrows-left-right";
+    trendText = "Sideways";
+    trendClass = "trend-neutral";
+  } 
+  else {
+    marketTrend = bigCount > smallCount ? "UPTREND" : "DOWNTREND";
+    marketTrendLabel = bigCount > smallCount ? "Mild Upward Trend" : "Mild Downward Trend";
+    trendIcon = bigCount > smallCount ? "fas fa-arrow-up" : "fas fa-arrow-down";
+    trendText = bigCount > smallCount ? "Mild Upward" : "Mild Downward";
+    trendClass = bigCount > smallCount ? "trend-up" : "trend-down";
+  }
+  
+  // Market Temperature
+  const uniqueNumbers = Object.keys(numberCounts).length;
+  let marketTemp, marketTempLabel;
+  
+  if (uniqueNumbers <= 3) {
+    marketTemp = "HOT";
+    marketTempLabel = "Hot Market (Few repeating numbers)";
+  } 
+  else if (uniqueNumbers >= 8) {
+    marketTemp = "COLD";
+    marketTempLabel = "Cold Market (Many different numbers)";
+  } 
+  else {
+    marketTemp = "NORMAL";
+    marketTempLabel = "Normal Market Temperature";
+  }
+  
+  // Determine if market is unstable
+  skipPrediction = (marketTrend === "SIDEWAYS" && marketTemp === "HOT") || 
+                   (uniqueNumbers <= 2 && last10.length >= 5);
+  
+  // Update UI
+  document.getElementById("marketTrend").textContent = marketTrend;
+  document.getElementById("marketTrendLabel").textContent = marketTrendLabel;
+  document.getElementById("marketTemp").textContent = marketTemp;
+  document.getElementById("marketTempLabel").textContent = marketTempLabel;
+  
+  const trendIconElement = document.getElementById("trendIcon");
+  trendIconElement.className = `${trendIcon} ${trendClass}`;
+  document.getElementById("trendText").textContent = trendText;
+  document.getElementById("trendText").className = trendClass;
+  
+  const recommendation = skipPrediction 
+    ? "PAUSE PREDICTIONS" 
+    : `FOLLOW ${marketTrend}`;
+  
+  document.getElementById("aiRecommendation").textContent = recommendation;
+  document.getElementById("aiRecommendation").className = skipPrediction 
+    ? "card-value text-danger" 
+    : "card-value text-success";
+  
+  const recommendationDetails = skipPrediction
+    ? "Market shows unstable patterns. High risk of unpredictable results. Recommended to pause predictions until market stabilizes."
+    : `Market shows clear ${marketTrend.toLowerCase()} pattern with ${marketTemp.toLowerCase()} temperature. Following the trend is recommended.`;
+  
+  document.getElementById("recommendationDetails").textContent = recommendationDetails;
+  
+  // Update market status indicator
+  const marketStatus = document.getElementById("marketStatus");
+  marketStatus.textContent = skipPrediction ? "UNSTABLE" : "STABLE";
+  marketStatus.className = skipPrediction 
+    ? "market-status unstable" 
+    : "market-status stable";
+}
+
+async function fetchAndPredict() {
+  try {
+    const res = await fetch(API_URL + Date.now());
+    const data = await res.json();
+    const list = data?.data?.list;
+    
+    if (!list || !list.length) return scheduleNext();
+    
+    const currentPeriod = list[0].issueNumber;
+    const currentNumber = list[0].number;
+    
+    if (currentPeriod !== lastCheckedPeriod) {
+      // Update pending predictions with results
+      const pendingIndex = historyData.findIndex(
+        item => item.period === currentPeriod && item.resultStatus === "PENDING"
+      );
+      
+      if (pendingIndex !== -1) {
+        const actual = getSize(currentNumber);
+        let status;
+        
+        if (historyData[pendingIndex].prediction === "SKIP") {
+          status = "SKIP_DONE";
+          lossStreak = 0; // Reset streak on skip
+        } else {
+          status = actual === historyData[pendingIndex].prediction ? 'WIN' : 'LOSS';
+          
+          // Update AI learning based on results
+          if (status === 'LOSS') {
+            lossStreak++;
+            // Increase AI intelligence after each loss (capped at 5)
+            aiIntelligence = Math.min(aiIntelligence + 0.5, 5);
+          } else {
+            lossStreak = 0; // Reset streak on win
+          }
+        }
+        
+        // Check for jackpot (lucky number match)
+        if (parseInt(currentNumber) === historyData[pendingIndex].lucky) {
+          status = 'LUCKY_WIN';
+          lossStreak = 0; // Reset streak on jackpot
+        }
+        
+        historyData[pendingIndex] = {
+          ...historyData[pendingIndex],
+          actual,
+          number: currentNumber,
+          resultStatus: status
+        };
+        
+        updateHistory();
+        updateStats();
+        updateAnalytics();
+      }
+      
+      // Analyze recent results for next prediction with AI learning
+      const recent = list.slice(0, 30 + Math.floor(5 * aiIntelligence)); // Look back more periods as AI learns
+      let bigCount = 0, smallCount = 0;
+      
+      recent.forEach(r => {
+        if (getSize(r.number) === 'BIG') bigCount++;
+        else smallCount++;
+      });
+      
+      const nextPeriod = (BigInt(currentPeriod) + 1n).toString();
+      
+      if (skipPrediction) {
+        historyData.unshift({
+          period: nextPeriod,
+          prediction: "SKIP",
+          lucky: "-",
+          actual: "-",
+          number: "-",
+          resultStatus: "PENDING"
+        });
+        
+        document.getElementById("predictionDisplay").textContent = "SKIP";
+        document.getElementById("luckyNumberDisplay").textContent = "-";
+      } else {
+        // Enhanced prediction with AI learning factor
+        let prediction;
+        const trendStrength = Math.abs(bigCount - smallCount) / recent.length;
+        
+        // More confident predictions as AI learns
+        if (trendStrength > (0.1 + (aiIntelligence * 0.02))) {
+          prediction = bigCount > smallCount ? 'BIG' : 'SMALL';
+        } else {
+          // If trend isn't strong, use weighted random based on recent counts
+          const rand = Math.random();
+          prediction = rand < (bigCount / recent.length) ? 'BIG' : 'SMALL';
+        }
+        
+        const luckyNumbers = getLuckyNumbers(prediction);
+        const jackpotNumber = getJackpotNumber(prediction);
+        
+        historyData.unshift({
+          period: nextPeriod,
+          prediction,
+          lucky: jackpotNumber,
+          actual: "-",
+          number: "-",
+          resultStatus: "PENDING"
+        });
+        
+        document.getElementById("predictionDisplay").textContent = prediction;
+        document.getElementById("luckyNumberDisplay").textContent = luckyNumbers;
+      }
+      
+      document.getElementById("periodDisplay").textContent = nextPeriod.slice(-4);
+      lastCheckedPeriod = currentPeriod;
+      
+      updateHistory();
+      updateAnalytics();
+    }
+  } catch (err) {
+    console.error("Error fetching data:", err);
+    document.getElementById("predictionStatus").textContent = "Connection Error";
+    document.getElementById("predictionStatus").className = "prediction-badge badge-danger";
+  }
+  
+  scheduleNext();
+}
+
+function scheduleNext() {
+  setTimeout(fetchAndPredict, 1000);
+}
+
+// Initialize the app
+initParticles();
+fetchAndPredict();
+</script>
+</body>
+</html>
